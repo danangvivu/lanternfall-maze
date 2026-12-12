@@ -519,8 +519,8 @@ export class LanternfallGame {
 
   starsForRun() {
     const underPar = this.floorsCleared.filter((f) => f.time <= f.par).length;
-    if (this.screen === 'victory' && underPar >= 5) return 3;
-    if (this.screen === 'victory' && underPar >= 2) return 2;
+    if (this.screen === 'victory' && underPar >= 5 && this.totalGems >= 12) return 3;
+    if (this.screen === 'victory' && (underPar >= 2 || this.totalGems >= 8)) return 2;
     if (this.screen === 'victory') return 1;
     return 0;
   }

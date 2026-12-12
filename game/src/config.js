@@ -18,31 +18,31 @@ export const PALETTE = {
 
 export const FLOORS = [
   { name: 'The Sunken Gate',   cols: 15, rows: 11, keys: 1, sentries: 0, gems: 6,  braid: 0.10,
-    floodDelay: 26, floodEvery: 1.15, par: 45,  hue: 0,
+    floodDelay: 26, floodEvery: 1.15, par: 30,  hue: 0,
     blurb: 'One brass key. The water is still only thinking about it.' },
   { name: 'Cistern Steps',    cols: 17, rows: 13, keys: 2, sentries: 1, gems: 8,  braid: 0.12,
-    floodDelay: 24, floodEvery: 1.05, par: 60,  hue: 1,
+    floodDelay: 24, floodEvery: 1.05, par: 40,  hue: 1,
     blurb: 'A sentry walks the cistern. It does not like lanterns.' },
   { name: 'The Chalk Gallery', cols: 19, rows: 13, keys: 2, sentries: 2, gems: 9, braid: 0.14,
-    floodDelay: 22, floodEvery: 0.98, par: 75,  hue: 2,
+    floodDelay: 22, floodEvery: 0.98, par: 50,  hue: 2,
     blurb: 'Mark your turns with chalk. Rope back when the flood argues.' },
   { name: 'Drowned Library',  cols: 21, rows: 15, keys: 3, sentries: 3, gems: 11, braid: 0.15,
-    floodDelay: 20, floodEvery: 0.92, par: 95, hue: 3,
+    floodDelay: 20, floodEvery: 0.92, par: 62, hue: 3,
     blurb: 'Three keys among the shelves. The flood reads over your shoulder.' },
   { name: 'The Bell Shaft',   cols: 23, rows: 15, keys: 3, sentries: 4, gems: 12, braid: 0.16,
-    floodDelay: 18, floodEvery: 0.86, par: 110, hue: 4,
+    floodDelay: 18, floodEvery: 0.86, par: 72, hue: 4,
     blurb: 'Bombs crack the old walls. Every shortcut costs one.' },
   { name: 'Vault of Tides',   cols: 25, rows: 17, keys: 3, sentries: 5, gems: 14, braid: 0.17,
-    floodDelay: 16, floodEvery: 0.80, par: 130, hue: 5,
+    floodDelay: 16, floodEvery: 0.80, par: 85, hue: 5,
     blurb: 'Five sentries, three keys, and the tide coming up the stairs.' },
   { name: 'Lanternfall Crown', cols: 27, rows: 19, keys: 4, sentries: 7, gems: 18, braid: 0.18,
-    floodDelay: 14, floodEvery: 0.74, par: 160, hue: 6,
+    floodDelay: 14, floodEvery: 0.74, par: 105, hue: 6,
     blurb: 'Four keys to the Crown Door. Outrun the whole drowned dark.' },
 ];
 
 export const PLAYER = {
   radius: 0.30, walkSpeed: 4.6, sprintSpeed: 6.8,
-  hearts: 4, lanternTiles: 3.4, exploredLanternTiles: 3.3,
+  hearts: 4, lanternTiles: 3.4, exploredLanternTiles: 2.7,
   invulnerableSeconds: 2.0, floodGraceSeconds: 1.1,
 };
 
@@ -52,8 +52,8 @@ export const TOOLS = {
 };
 
 export const FLOOR_TINTS = [
-  ['#4a5f8f', '#2c3c63', '#2e4066'], ['#3f6f8f', '#274a63', '#27455e'],
-  ['#5f5a8f', '#3c3863', '#38335e'], ['#6f5a4a', '#4a3827', '#453322'],
-  ['#4a7a5f', '#2c4f3c', '#274736'], ['#7a4a6f', '#4f2c47', '#452840'],
-  ['#8f6a3f', '#5f4427', '#4d3820'],
+  ['#232f4d', '#141d33', '#8a744e'], ['#1f3448', '#12202f', '#7d7a52'],
+  ['#2c2748', '#1a1730', '#8a6a7d'], ['#33261a', '#201710', '#9a7d4e'],
+  ['#1f3a2c', '#12241b', '#7d8a52'], ['#3a2133', '#241422', '#9a6a7d'],
+  ['#3d2c17', '#261b0e', '#a8894e'],
 ];

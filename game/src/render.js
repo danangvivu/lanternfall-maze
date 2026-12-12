@@ -123,6 +123,9 @@ function drawFloor(ctx, game, x, y, tx, ty, tile, floorTone, lit, explored) {
     ctx.lineTo(tx + tile * 0.78, ty + tile * 0.62);
     ctx.stroke();
   }
+  ctx.strokeStyle = `rgba(255,236,190,${0.10 + lit * 0.22})`;
+  ctx.lineWidth = 1.4;
+  ctx.strokeRect(tx + 1, ty + 1, tile - 2, tile - 2);
   if (game.isFlooded(x, y)) drawFloodTile(ctx, game, x, y, tx, ty, tile, lit);
   else {
     const arrival = game.floodArrival(x, y) - game.floorTime;
@@ -365,6 +368,10 @@ function drawPlayer(ctx, game, geo) {
   const bob = game.player.moving ? Math.abs(Math.sin(game.player.bobPhase)) * tile * 0.06 : 0;
   const cy = ty + tile / 2 - bob;
   if (game.player.invulnerable > 0 && Math.floor(game.time * 14) % 2 === 0) ctx.globalAlpha = 0.45;
+  // Bright keeper ring: the player must read instantly even shrunk small.
+  ctx.strokeStyle = 'rgba(255,217,77,0.95)';
+  ctx.lineWidth = Math.max(2.4, tile * 0.075);
+  ctx.beginPath(); ctx.arc(cx, cy, tile * 0.46, 0, Math.PI * 2); ctx.stroke();
   // Shadow, cloak, hood, face.
   ctx.fillStyle = 'rgba(0,0,0,0.4)';
   ctx.beginPath(); ctx.ellipse(cx, ty + tile * 0.88, tile * 0.30, tile * 0.10, 0, 0, Math.PI * 2); ctx.fill();

@@ -29,22 +29,42 @@ function detourToKeys(game, count, secondsPerTile) {
   }
 }
 
+function detourToGems(game, count, secondsPerTile) {
+  let got = 0;
+  for (const gem of game.gems) {
+    if (got >= count) break;
+    if (gem.taken) continue;
+    const path = findPath(game.maze, game.player.tileX, game.player.tileY, gem.x, gem.y);
+    if (!path.length) continue;
+    walkTiles(game, path.slice(1), secondsPerTile);
+    got++;
+  }
+}
+
 export function stageShot(game, shot) {
   game.screen = 'playing';
   game.paused = false;
   if (shot === 'cover') {
-    // Floor 1, mid-run: key in hand, map half-drawn, door glowing, flood just starting.
-    detourToKeys(game, 1, 1.15);
+    // Floor 3 in action: a key held, gems pocketed, compass pulsing to the
+    // door, sentries on the map, flood arriving, map still filling.
+    game.floorIndex = 2;
+    game.loadFloor(2);
+    game.screen = 'playing';
+    detourToKeys(game, 1, 0.85);
+    detourToGems(game, 3, 0.85);
     const toward = findPath(game.maze, game.player.tileX, game.player.tileY, game.exit[0], game.exit[1]);
-    walkTiles(game, toward.slice(1, Math.max(2, Math.floor(toward.length * 0.55))), 1.15);
-    game.floorTime = game.spec.floodDelay + 7;
-    game.say('Every key is yours — the Crown Door is open. Run for the green glow!', 60);
+    walkTiles(game, toward.slice(1, Math.max(2, Math.floor(toward.length * 0.4))), 0.85);
+    game.floorTime = game.spec.floodDelay + 10;
+    game.compassPath = findPath(game.maze, game.player.tileX, game.player.tileY, game.exit[0], game.exit[1]);
+    game.compassUntil = game.time + 600;
+    game.say('Compass pulsing to the Crown Door — one key still hidden, flood behind you.', 60);
   } else if (shot === 'flood') {
     // Floor 4, the Drowned Library: two keys held, water at the heels, sentries near.
     game.floorIndex = 3;
     game.loadFloor(3);
     game.screen = 'playing';
-    detourToKeys(game, 2, 1.5);
+    detourToKeys(game, 2, 1.1);
+    detourToGems(game, 2, 1.1);
     const toward = findPath(game.maze, game.player.tileX, game.player.tileY, game.exit[0], game.exit[1]);
     walkTiles(game, toward.slice(1, Math.max(2, Math.floor(toward.length * 0.45))), 1.5);
     game.floorTime = game.spec.floodDelay + 26;
@@ -57,7 +77,8 @@ export function stageShot(game, shot) {
     game.floorIndex = 6;
     game.loadFloor(6);
     game.screen = 'playing';
-    detourToKeys(game, 3, 1.7);
+    detourToKeys(game, 3, 1.25);
+    detourToGems(game, 2, 1.25);
     const toward = findPath(game.maze, game.player.tileX, game.player.tileY, game.exit[0], game.exit[1]);
     walkTiles(game, toward.slice(1, Math.max(2, Math.floor(toward.length * 0.5))), 1.7);
     game.floorTime = game.spec.floodDelay + 34;
@@ -69,6 +90,7 @@ export function stageShot(game, shot) {
     game.startRun();
     for (let floor = 0; floor < 7; floor++) {
       detourToKeys(game, 99, 0.21);
+      detourToGems(game, 3, 0.21);
       const toward = findPath(game.maze, game.player.tileX, game.player.tileY, game.exit[0], game.exit[1]);
       walkTiles(game, toward.slice(1), 0.21);
       if (game.screen === 'floorclear') game.nextFloor();
